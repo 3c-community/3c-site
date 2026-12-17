@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>2月5日リアル勉強会 詳細ページ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f8f7;
+        --paper: #ffffff;
+        --ink: #22303a;
+        --ink-soft: #4c5d68;
+        --ink-faint: #71828d;
+        --line: #d9e4e1;
+        --accent: #2e7d8c;
+        --accent-deep: #1f5f6d;
+        --accent-ink: #ffffff;
+        --coral: #e8836b;
+        --coral-deep: #d96a4f;
+        --wash-blue: rgba(126, 184, 212, 0.34);
+        --wash-coral: rgba(244, 178, 156, 0.32);
+        --wash-yellow: rgba(247, 220, 150, 0.34);
+        --wash-green: rgba(158, 203, 176, 0.30);
+        --chip-bg: rgba(255, 255, 255, 0.78);
+        --card-shadow: 0 10px 30px rgba(46, 90, 100, 0.10);
+        --step-bg: #eef6f4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16211f;
+          --paper: #1e2c2a;
+          --ink: #eef4f2;
+          --ink-soft: #c3d2cd;
+          --ink-faint: #93a8a2;
+          --line: #33504a;
+          --accent: #57b3c4;
+          --accent-deep: #8fd3de;
+          --accent-ink: #0e2226;
+          --coral: #f0a08a;
+          --coral-deep: #f0a08a;
+          --wash-blue: rgba(90, 150, 190, 0.20);
+          --wash-coral: rgba(220, 130, 100, 0.16);
+          --wash-yellow: rgba(220, 190, 110, 0.14);
+          --wash-green: rgba(110, 180, 140, 0.16);
+          --chip-bg: rgba(30, 44, 42, 0.82);
+          --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          --step-bg: #243834;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+          "Yu Gothic", Meiryo, sans-serif;
+        font-size: 16px;
+        line-height: 1.85;
+        padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+
+      .wash {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .wash span { position: absolute; border-radius: 50%; filter: blur(46px); }
+      .wash .w1 { width: 340px; height: 340px; background: var(--wash-blue); top: -110px; left: -90px; }
+      .wash .w2 { width: 300px; height: 300px; background: var(--wash-coral); top: 120px; right: -120px; }
+      .wash .w3 { width: 320px; height: 320px; background: var(--wash-yellow); top: 46%; left: -140px; }
+      .wash .w4 { width: 300px; height: 300px; background: var(--wash-green); bottom: -100px; right: -80px; }
+
+      .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---- hero ---- */
+      .hero { padding: 34px 0 8px; }
+      .series {
+        display: inline-block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--accent-deep);
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 3px 14px;
+        background: var(--chip-bg);
+        margin: 0 0 18px;
+      }
+      h1 {
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: clamp(1.62rem, 6.4vw, 2.35rem);
+        font-weight: 800;
+        line-height: 1.5;
+        margin: 0 0 18px;
+        letter-spacing: 0.01em;
+      }
+      h1 .sub {
+        display: block;
+        font-size: 0.58em;
+        font-weight: 600;
+        color: var(--accent-deep);
+        margin-top: 10px;
+      }
+      .zero-lines {
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: clamp(1.45rem, 5.6vw, 1.9rem);
+        font-weight: 800;
+        line-height: 1.55;
+        margin: 6px 0 14px;
+      }
+      .zero-lines > span { display: block; }
+      .zero-lines .dot { color: var(--coral-deep); }
+      .lead { font-size: 1.02rem; font-weight: 500; margin: 0; }
+      .lead strong { font-weight: 900; }
+
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .facts li {
+        background: var(--chip-bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 14px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.5;
+        box-shadow: var(--card-shadow);
+      }
+      .facts li small {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--ink-faint);
+        letter-spacing: 0.08em;
+      }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 56px;
+        margin-top: 24px;
+        padding: 14px 22px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 1.05rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        border-radius: 16px;
+        box-shadow: 0 12px 26px rgba(46, 125, 140, 0.30);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .cta:active { transform: scale(0.985); }
+      .cta .arrow { font-size: 1.15em; line-height: 1; }
+
+      /* ---- sections ---- */
+      section { padding: 34px 0 4px; }
+      h2 {
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 1.32rem;
+        font-weight: 800;
+        line-height: 1.5;
+        margin: 0 0 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--line);
+        position: relative;
+      }
+      h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 56px;
+        height: 2px;
+        background: var(--coral);
+      }
+      h2 .h2-note {
+        display: block;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+        margin-top: 6px;
+        line-height: 1.7;
+      }
+      p { margin: 0 0 14px; }
+      p:last-child { margin-bottom: 0; }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px 20px;
+        box-shadow: var(--card-shadow);
+      }
+
+      /* video */
+      .video-frame {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        background: #000;
+        margin: 6px 0 16px;
+      }
+      .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .video-title { font-weight: 700; margin-bottom: 6px; }
+      .video-after {
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.7;
+      }
+
+      /* gifts */
+      .gift-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .gift {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 18px;
+        box-shadow: var(--card-shadow);
+      }
+      .gift .num {
+        flex: 0 0 auto;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--coral);
+        color: #fff;
+        font-weight: 900;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        margin-top: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .gift .num { color: #2a160f; }
+      }
+      .gift .gift-title { font-weight: 900; font-size: 1.02rem; line-height: 1.65; }
+      .gift .gift-title small {
+        display: block;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+
+      /* checklist */
+      .checklist { list-style: none; margin: 0; padding: 0; }
+      .checklist li {
+        position: relative;
+        padding: 10px 0 10px 38px;
+        border-bottom: 1px dashed var(--line);
+        font-weight: 500;
+      }
+      .checklist li:last-child { border-bottom: none; padding-bottom: 2px; }
+      .checklist li:first-child { padding-top: 2px; }
+      .checklist li::before {
+        content: "";
+        position: absolute;
+        left: 2px; top: 12px;
+        width: 22px; height: 22px;
+        border-radius: 7px;
+        background: var(--wash-green);
+        border: 1.5px solid var(--accent);
+      }
+      .checklist li::after {
+        content: "";
+        position: absolute;
+        left: 9px; top: 16px;
+        width: 7px; height: 11px;
+        border-right: 2.5px solid var(--accent-deep);
+        border-bottom: 2.5px solid var(--accent-deep);
+        transform: rotate(42deg);
+      }
+      .checklist li:first-child::before { top: 4px; }
+      .checklist li:first-child::after { top: 8px; }
+
+      /* program */
+      .part { margin-bottom: 18px; }
+      .part:last-of-type { margin-bottom: 0; }
+      .part h3 { font-size: 1.05rem; font-weight: 900; margin: 0 0 6px; color: var(--accent-deep); }
+      .part p { color: var(--ink-soft); font-size: 0.96rem; }
+      .steps { display: grid; gap: 10px; margin-top: 12px; }
+      .step {
+        background: var(--step-bg);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 700;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .step .no {
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        color: var(--accent-ink);
+        background: var(--accent);
+        border-radius: 999px;
+        padding: 2px 12px;
+        white-space: nowrap;
+      }
+      .conditions {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px dashed var(--line);
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+      }
+      .conditions strong { color: var(--ink); }
+
+      /* lecturer */
+      .lecturer-name {
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin: 0 0 10px;
+      }
+      .lecturer p { color: var(--ink-soft); }
+      .lecturer p strong { color: var(--ink); }
+
+      /* organizer */
+      .organizer {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 26px 22px 22px;
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      .organizer::before {
+        content: "“";
+        position: absolute;
+        top: 2px;
+        left: 16px;
+        font-family: "Shippori Mincho B1", serif;
+        font-size: 3.2rem;
+        line-height: 1;
+        color: var(--coral);
+        opacity: 0.55;
+      }
+      .organizer p {
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 1.02rem;
+        font-weight: 600;
+        line-height: 2;
+        padding-top: 14px;
+      }
+      .organizer .sign {
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        text-align: right;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        margin-top: 16px;
+      }
+
+      /* overview */
+      .overview { margin: 0; }
+      .overview div { display: flex; gap: 16px; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+      .overview div:last-child { border-bottom: none; padding-bottom: 2px; }
+      .overview div:first-child { padding-top: 2px; }
+      .overview dt { flex: 0 0 4.6em; font-weight: 900; color: var(--accent-deep); font-size: 0.94rem; }
+      .overview dd { margin: 0; font-weight: 500; }
+
+      /* venue note */
+      .venue-note {
+        margin-top: 16px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px 20px;
+        box-shadow: var(--card-shadow);
+      }
+      .venue-note .venue-title {
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 1.14rem;
+        font-weight: 800;
+        line-height: 1.6;
+        margin: 0 0 8px;
+      }
+      .venue-note p { margin: 0; }
+      .venue-note .zoom-note {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--line);
+        font-size: 0.86rem;
+        color: var(--ink-faint);
+        line-height: 1.75;
+      }
+
+      /* flow */
+      .flow { display: grid; gap: 10px; margin-bottom: 6px; }
+      .flow-step {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: var(--step-bg);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .flow-step .no {
+        flex: 0 0 auto;
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        color: var(--accent-ink);
+        background: var(--accent);
+        border-radius: 999px;
+        padding: 3px 12px;
+        white-space: nowrap;
+        margin-top: 3px;
+      }
+      .flow-step .flow-title { font-weight: 900; line-height: 1.6; }
+      .flow-step .flow-title small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.9rem; }
+      .apply-note { text-align: center; color: var(--ink-soft); font-size: 0.92rem; margin-top: 14px; }
+
+      footer { padding: 34px 0 10px; text-align: center; color: var(--ink-faint); font-size: 0.82rem; }
+
+      .sticky-bar {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 10;
+        padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line);
+      }
+      .sticky-bar .inner { max-width: 680px; margin: 0 auto; }
+      .sticky-bar .cta { margin-top: 0; min-height: 52px; }
+
+      @media (min-width: 640px) {
+        body { font-size: 17px; }
+        .hero { padding-top: 52px; }
+        section { padding-top: 44px; }
+        .card { padding: 28px 30px; }
+        .organizer { padding: 30px 32px 26px; }
+        .steps { grid-template-columns: 1fr 1fr; }
+        .flow { grid-template-columns: 1fr 1fr 1fr; }
+        .flow-step { flex-direction: column; gap: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cta { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wash" aria-hidden="true">
+      <span class="w1"></span><span class="w2"></span><span class="w3"></span><span class="w4"></span>
+    </div>
+
+    <main class="wrap">
+      <!-- ===== 1. Hero ===== -->
+      <header class="hero">
+        <p class="series">3C リアル勉強会</p>
+        <h1>
+          もし、小野さんを<br />知り合いゼロの街に置いてきたら。
+          <span class="sub">―ゼロから市場をつくる保険営業戦略―</span>
+        </h1>
+
+        <p class="zero-lines" aria-label="人脈なし。信用なし。お金もなし。">
+          <span>人脈なし<span class="dot">。</span></span>
+          <span>信用なし<span class="dot">。</span></span>
+          <span>お金もなし<span class="dot">。</span></span>
+        </p>
+        <p class="lead">
+          所持金は<strong>100万円</strong>、期間は<strong>6か月〜1年</strong>。<br />
+          この条件から、小野さんはどう這い上がるのか。
+        </p>
+
+        <ul class="facts">
+          <li><small>日時</small>2027年2月5日（金）14:00〜17:30</li>
+          <li><small>会場</small>東京国際フォーラム</li>
+          <li><small>参加費</small>5,500円〜</li>
+        </ul>
+
+        <a
+          class="cta"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSc9LBJ4aRxtsRrubGAt23jVclcvOBMOz2fQ5x0hMhKZbSFuiQ/viewform"
+          target="_blank"
+          rel="noopener"
+        >お申込みはこちら<span class="arrow" aria-hidden="true">→</span></a>
+      </header>
+
+      <!-- ===== 2. Video first ===== -->
+      <section aria-labelledby="video">
+        <h2 id="video">先に、実物を見てみる<span class="h2-note">説明より先に、小野さんの話しぶりを。</span></h2>
+        <p>小野さんの話しぶりを、先に見てみてください。モーニング・ラボで小野さんが話した内容のダイジェスト動画です。</p>
+        <div class="video-frame">
+          <iframe
+            src="https://player.vimeo.com/video/1254895733?h=ed9ecee5af"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+            title="生命保険の1億円は遺産？相続面談で必ず言う一言（ダイジェスト動画）"
+          ></iframe>
+        </div>
+        <p class="video-title">「生命保険の1億円は遺産？相続面談で必ず言う一言」（6分33秒）</p>
+        <p class="video-after">2月5日は、この小野さんから、ゼロから市場をつくる話を聞きます。</p>
+      </section>
+
+      <!-- ===== 3. What you take home ===== -->
+      <section aria-labelledby="gifts">
+        <h2 id="gifts">当日、もらえるもの</h2>
+        <ol class="gift-list">
+          <li class="gift">
+            <span class="num" aria-hidden="true">1</span>
+            <span class="gift-title">最初の1週間にやることの順番</span>
+          </li>
+          <li class="gift">
+            <span class="num" aria-hidden="true">2</span>
+            <span class="gift-title">実際に使っている資料と、その見せ方</span>
+          </li>
+          <li class="gift">
+            <span class="num" aria-hidden="true">3</span>
+            <span class="gift-title">判断の裏側<small>なぜその市場から入るのか、なぜその順番か</small></span>
+          </li>
+          <li class="gift">
+            <span class="num" aria-hidden="true">4</span>
+            <span class="gift-title">短期の成果と、中長期の伸びを両立させる行動</span>
+          </li>
+          <li class="gift">
+            <span class="num" aria-hidden="true">5</span>
+            <span class="gift-title">信用ゼロから、最初の紹介が生まれるまでの動き</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== 4. Who it's for ===== -->
+      <section aria-labelledby="who">
+        <h2 id="who">こんな方に関係があります</h2>
+        <div class="card">
+          <ul class="checklist">
+            <li>紹介が一巡して、次にどこを開拓すればいいか迷っている</li>
+            <li>知人や既契約に頼らずに、自分の市場をつくりたい</li>
+            <li>転居や担当替えで、地盤のない地域から始めることになった</li>
+            <li>やることは分かっていても、どの順番で手をつければいいか決めきれない</li>
+            <li>MDRT、その先のCOTに向けて、今の自分に何が足りないかを確かめたい</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== 5. Program ===== -->
+      <section aria-labelledby="program">
+        <h2 id="program">内容</h2>
+        <div class="card">
+          <div class="part">
+            <h3>第1部　営業の心得・前提条件・具体的な行動</h3>
+            <p>ゼロから始める前に、何を心得て、どんな前提を置き、実際に何から動くのか。</p>
+          </div>
+          <div class="part">
+            <h3>第2部　ゼロから市場をつくる戦略</h3>
+            <div class="steps">
+              <div class="step"><span class="no">STEP 1</span><span>MDRTへの戦略</span></div>
+              <div class="step"><span class="no">STEP 2</span><span>COTへの戦略</span></div>
+            </div>
+          </div>
+          <p class="conditions">
+            <strong>前提条件：</strong>知り合いゼロ／所持金100万円／期間6か月〜1年
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== 6. Lecturer ===== -->
+      <section aria-labelledby="lecturer">
+        <h2 id="lecturer">講師</h2>
+        <div class="card lecturer">
+          <p class="lecturer-name">小野正善さん</p>
+          <p>相続の専門性を営業に活かしている保険営業マン。</p>
+          <p>
+            現在の代理店では<strong>首都圏トップ・全国3位以内</strong>。前職は大手外資系保険会社で<strong>全国2位</strong>。
+          </p>
+          <p>教育担当として、保険業界以外の営業研修も行っています。</p>
+        </div>
+      </section>
+
+      <!-- ===== 7. From the organizer ===== -->
+      <section aria-labelledby="organizer">
+        <h2 id="organizer">主催者より</h2>
+        <div class="organizer">
+          <p>
+            実績のある人の話は、遠くに聞こえることがあります。今回は違います。人脈も、信用も、お金もないところから始める話です。誰もが一度は立った場所で、僕もいま立っているかもしれない場所です。その場所から這い上がる道筋を、小野さんと一緒に考える半日にしたいと思います。
+          </p>
+          <p class="sign">― Consurance® Community Club 代表　河原 一友</p>
+        </div>
+      </section>
+
+      <!-- ===== 8. Overview ===== -->
+      <section aria-labelledby="overview">
+        <h2 id="overview">開催概要</h2>
+        <div class="card">
+          <dl class="overview">
+            <div>
+              <dt>日時</dt>
+              <dd>2027年2月5日（金）14:00〜17:30</dd>
+            </div>
+            <div>
+              <dt>懇親会</dt>
+              <dd>18:00〜（詳細は追ってご案内します）</dd>
+            </div>
+            <div>
+              <dt>会場</dt>
+              <dd>東京国際フォーラム</dd>
+            </div>
+            <div>
+              <dt>参加方法</dt>
+              <dd>会場参加（お申込みフォームで参加方法をお選びいただけます）</dd>
+            </div>
+            <div>
+              <dt>参加費</dt>
+              <dd>3C会員・会員からのご紹介 5,500円（税込）／非会員 33,000円（税込）<br />会場参加・オンライン参加とも同額です</dd>
+            </div>
+            <div>
+              <dt>お申込み</dt>
+              <dd>Googleフォーム（送信すると、そのまま決済ページが表示されます）</dd>
+            </div>
+            <div>
+              <dt>申込期限</dt>
+              <dd>2027年2月3日（水）23:59（お支払いまで完了）</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="venue-note">
+          <p class="venue-title">会場で、お会いしましょう。</p>
+          <p>
+            その場で聞けて、質問できて、講師の小野正善さんと直接話せる。会場で会うこと自体が、この勉強会の価値です。遠方の方も、ぜひ会場へお越しください。
+          </p>
+          <p class="zoom-note">
+            どうしても会場に来られない方へ：オンライン参加（Zoom）もご用意しています。参加費は会場参加と同額で、参加方法はお申込みフォームでお選びいただけます。
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== 9. Apply flow ===== -->
+      <section aria-labelledby="apply">
+        <h2 id="apply">お申込みの流れ</h2>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="no">STEP 1</span>
+            <span class="flow-title">フォームに入力・送信</span>
+          </div>
+          <div class="flow-step">
+            <span class="no">STEP 2</span>
+            <span class="flow-title">表示された決済ページでお支払い<small>フォーム送信後、そのまま表示されます</small></span>
+          </div>
+          <div class="flow-step">
+            <span class="no">STEP 3</span>
+            <span class="flow-title">お申込み完了<small>決済の完了をもって完了となります</small></span>
+          </div>
+        </div>
+        <a
+          class="cta"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSc9LBJ4aRxtsRrubGAt23jVclcvOBMOz2fQ5x0hMhKZbSFuiQ/viewform"
+          target="_blank"
+          rel="noopener"
+        >お申込みフォーム<span class="arrow" aria-hidden="true">→</span></a>
+        <p class="apply-note">申込フォームを送信すると、そのまま決済ページが表示されます。決済の完了をもって、お申込み完了となります。<br />申込・お支払い期限：2027年2月3日（水）23:59</p>
+      </section>
+
+      <footer>3C（Consurance® Community Club）リアル勉強会</footer>
+    </main>
+
+    <div class="sticky-bar">
+      <div class="inner">
+        <a
+          class="cta"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSc9LBJ4aRxtsRrubGAt23jVclcvOBMOz2fQ5x0hMhKZbSFuiQ/viewform"
+          target="_blank"
+          rel="noopener"
+        >お申込みはこちら<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </body>
+</html>
